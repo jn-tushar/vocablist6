@@ -1,0 +1,2319 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The New Yorker এর ৩০০ গুরুত্বপূর্ণ শব্দভান্ডার</title>
+<link href="https://fonts.cdnfonts.com/css/kalpurush" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    font-family:'Noto Sans Bengali','Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    line-height:1.4;
+    background-color:#f8f9fa;
+    color:#333;
+}
+
+/* স্টিকি হেডার */
+.header{
+    position: static;
+    /*top:0;*/
+    background:white;
+    z-index:999;
+    padding:15px 0;
+    border-bottom:3px solid #2c5aa0;
+}
+.header h1{
+    color:#2c5aa0;
+    font-size:2em;
+    font-weight:bold;
+    text-align:center;
+}
+.header .subtitle{
+    text-align:center;
+    color:#666;
+    font-style:italic;
+    font-size:1.1em;
+}
+
+/* ফিল্টার বাটন */
+.category-buttons{
+    text-align:center;
+    margin:15px 0;
+}
+.category-buttons button{
+    background:#2c5aa0;
+    color:white;
+    border:none;
+    padding:8px 14px;
+    margin:4px;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:0.9em;
+}
+.category-buttons button:hover{
+    background:#1e3d72;
+}
+
+/* সার্চ বক্স */
+.search-bar{text-align:center;margin:15px 0;}
+.search-bar input{
+    padding:10px;
+    width:300px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-family:'Noto Sans Bengali',sans-serif;
+    font-size:1em;
+}
+
+/* টার্ম কার্ড */
+.term-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:15px;
+    margin:20px 0;
+}
+.term-card{
+    background:#fafafa;
+    border:1px solid #ddd;
+    border-radius:8px;
+    padding:15px;
+}
+.term-name{font-weight:bold;color:#2c5aa0;margin-bottom:5px;}
+.pronunciation{color:#666;font-style:italic;margin-bottom:8px;}
+.meaning{display:flex;gap:10px;margin-bottom:8px;}
+.simple-meaning{flex:1;font-weight:500;}
+.bengali-meaning{flex:1;color:#0066cc;border-left:2px solid #e0e0e0;padding-left:10px;}
+.example{
+    background:#f0f7ff;
+    padding:8px;
+    border-radius:4px;
+    border-left:3px solid #2c5aa0;
+    font-style:italic;
+}
+
+/* হাইলাইট */
+.highlight{
+    background:yellow;
+    font-weight:bold;
+}
+
+@media print {
+    .header { display: none; } /* হেডার (বাটন, সার্চ) হাইড করুন */
+    .category-buttons { display: none; }
+    .search-bar { display: none; }
+    body { background-color: white; color: black; font-size: 12pt; } /* প্রিন্টের জন্য ক্লিন লুক */
+    .term-card { page-break-inside: avoid; border: none; background: white; } /* কার্ডগুলি একসাথে রাখুন */
+    .example { background: white; border-left: none; } /* ব্যাকগ্রাউন্ড হাইড */
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>The New Yorker : শব্দভান্ডার</h1>
+    <div class="subtitle">সাহিত্য, দর্শন, রাজনীতি এবং আরও অনেক ক্ষেত্রের জন্য অপরিহার্য শব্দভান্ডার</div>
+
+    <div class="category-buttons">
+        
+        <button onclick="filterCategory('all')">সব</button>
+        <button onclick="filterCategory('literary')">সাহিত্যিক ও বিবরণমূলক</button>
+        <button onclick="filterCategory('intellectual')">বুদ্ধিবৃত্তিক ও দার্শনিক</button>
+        <button onclick="filterCategory('political')">রাজনৈতিক ও সামাজিক</button>
+        <button onclick="filterCategory('cultural')">সাংস্কৃতিক ও শৈল্পিক</button>
+        <button onclick="filterCategory('psychological')">মানসিক ও আবেগজনিত</button>
+        <button onclick="filterCategory('scientific')">বৈজ্ঞানিক ও প্রযুক্তিগত</button>
+        <button onclick="filterCategory('legal')">আইনি ও প্রশাসনিক</button>
+        <button onclick="filterCategory('economic')">অর্থনৈতিক</button>
+        <button onclick="filterCategory('religious')">ধর্মীয় ও দার্শনিক</button>
+        <button onclick="filterCategory('complex')">জটিল বিশেষণ ও ক্রিয়াপদ</button>
+        <button onclick="filterCategory('rare')">বিরল কিন্তু গুরুত্বপূর্ণ</button>
+        <button onclick="filterCategory('nature')">প্রকৃতি ও পরিবেশ সংক্রান্ত</button>
+        <button onclick="filterCategory('medical')">চিকিৎসা ও স্বাস্থ্য</button>
+        <button onclick="filterCategory('culinary')">খাদ্য ও রান্নার</button>
+        <button onclick="filterCategory('modern')">আধুনিক প্রযুক্তি ও যোগাযোগের</button>
+        
+    </div>
+
+    <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="শব্দ অনুসন্ধান করুন..." onkeyup="searchTerms()">
+    </div>
+    
+    <div class="category-buttons">
+        <button onclick="window.print()" style="background:#2c5aa0; color:white; border:none; padding:8px 14px; margin:4px; border-radius:5px; cursor:pointer; font-size:0.9em;">প্রিন্ট করুন</button>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="section literary">
+        <div class="term-grid">
+            <div class="term-card">
+                <div class="term-name">Palpable</div>
+                <div class="pronunciation">(প্যাল্পাবল)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Obvious, clear</div>
+                    <div class="bengali-meaning">স্পষ্ট, অনুভবযোগ্য</div>
+                </div>
+                <div class="example">The tension in the room was palpable.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Nuanced</div>
+                <div class="pronunciation">(নিউআনসড)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Subtle, complex</div>
+                    <div class="bengali-meaning">সূক্ষ্ম, জটিল</div>
+                </div>
+                <div class="example">His nuanced approach to politics impressed many.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Visceral</div>
+                <div class="pronunciation">(ভিসারাল)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Instinctive, emotional</div>
+                    <div class="bengali-meaning">প্রবৃত্তিগত, আবেগজনিত</div>
+                </div>
+                <div class="example">She had a visceral reaction to the news.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Ethereal</div>
+                <div class="pronunciation">(ইথিরিয়াল)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Otherworldly, ghostly</div>
+                    <div class="bengali-meaning">অতিপ্রাকৃত, স্বর্গীয়</div>
+                </div>
+                <div class="example">The ethereal beauty of the landscape was breathtaking.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Labyrinthine</div>
+                <div class="pronunciation">(ল্যাবিরিনথাইন)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Complicated, maze-like</div>
+                    <div class="bengali-meaning">জটিল, গোলকধাঁধার মতো</div>
+                </div>
+                <div class="example">The labyrinthine plot kept readers guessing.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Ephemeral</div>
+                <div class="pronunciation">(এফেমারাল)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Temporary, short-lived</div>
+                    <div class="bengali-meaning">ক্ষণস্থায়ী, অস্থায়ী</div>
+                </div>
+                <div class="example">The ephemeral nature of youth struck him suddenly.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Melancholy</div>
+                <div class="pronunciation">(মেল্যানকলি)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Sad, thoughtful</div>
+                    <div class="bengali-meaning">বিষণ্ণ, বিমর্ষ</div>
+                </div>
+                <div class="example">A melancholy mood settled over the gathering.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Ubiquitous</div>
+                <div class="pronunciation">(ইউবিকুইটাস)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Everywhere, common</div>
+                    <div class="bengali-meaning">সর্বব্যাপী, সর্বত্র বিরাজমান</div>
+                </div>
+                <div class="example">Smartphones have become ubiquitous in modern society.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Cacophony</div>
+                <div class="pronunciation">(ক্যাকোফনি)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Harsh noise, discord</div>
+                    <div class="bengali-meaning">কর্কশ শব্দ, বিশৃঙ্খল আওয়াজ</div>
+                </div>
+                <div class="example">The cacophony of traffic made conversation impossible.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Languid</div>
+                <div class="pronunciation">(ল্যাঙ্গুইড)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Slow, lazy</div>
+                    <div class="bengali-meaning">ধীর, অলস</div>
+                </div>
+                <div class="example">His languid movements suggested deep fatigue.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Inchoate</div>
+                <div class="pronunciation">(ইনকোয়েট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Beginning, undeveloped</div>
+                    <div class="bengali-meaning">আরম্ভিক, অপরিণত</div>
+                </div>
+                <div class="example">Her inchoate ideas needed more development.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Ineffable</div>
+                <div class="pronunciation">(ইনএফাবল)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Indescribable</div>
+                    <div class="bengali-meaning">অবর্ণনীয়, অকথ্য</div>
+                </div>
+                <div class="example">The ineffable beauty of the sunset left them speechless.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Mordant</div>
+                <div class="pronunciation">(মর্ডান্ট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Biting, sarcastic</div>
+                    <div class="bengali-meaning">তীক্ষ্ণ, কটূক্তিপূর্ণ</div>
+                </div>
+                <div class="example">His mordant wit often made people uncomfortable.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Pellucid</div>
+                <div class="pronunciation">(পেল্যুসিড)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Clear, transparent</div>
+                    <div class="bengali-meaning">স্বচ্ছ, পরিষ্কার</div>
+                </div>
+                <div class="example">Her pellucid explanation clarified everything.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Quixotic</div>
+                <div class="pronunciation">(কুইক্সোটিক)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Idealistic, impractical</div>
+                    <div class="bengali-meaning">আদর্শবাদী, অবাস্তব</div>
+                </div>
+                <div class="example">His quixotic quest for perfection never ended.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section intellectual">
+        <div class="term-grid">
+            <div class="term-card">
+                <div class="term-name">Dialectical</div>
+                <div class="pronunciation">(ডায়ালেকটিক্যাল)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Logical debate</div>
+                    <div class="bengali-meaning">দ্বান্দ্বিক, তর্কবিতর্কের</div>
+                </div>
+                <div class="example">The dialectical approach revealed new insights.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Empirical</div>
+                <div class="pronunciation">(এমপিরিক্যাল)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Based on observation</div>
+                    <div class="bengali-meaning">অভিজ্ঞতালব্ধ, পরীক্ষামূলক</div>
+                </div>
+                <div class="example">Empirical evidence supports this theory.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Metaphysical</div>
+                <div class="pronunciation">(মেটাফিজিক্যাল)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Beyond physical</div>
+                    <div class="bengali-meaning">অধিভৌতিক, আধ্যাত্মিক</div>
+                </div>
+                <div class="example">He pondered metaphysical questions about existence.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Existential</div>
+                <div class="pronunciation">(এগজিস্টেনশিয়াল)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">About existence</div>
+                    <div class="bengali-meaning">অস্তিত্ববাদী, জীবন সংক্রান্ত</div>
+                </div>
+                <div class="example">She faced an existential crisis in her thirties.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Epistemological</div>
+                <div class="pronunciation">(এপিস্টেমোলজিক্যাল)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">About knowledge</div>
+                    <div class="bengali-meaning">জ্ঞানতাত্ত্বিক</div>
+                </div>
+                <div class="example">The epistemological framework shaped their research.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Ontological</div>
+                <div class="pronunciation">(অনটোলজিক্যাল)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">About being</div>
+                    <div class="bengali-meaning">সত্তাতত্ত্বীয়</div>
+                </div>
+                <div class="example">Ontological questions about reality fascinated him.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Paradigmatic</div>
+                <div class="pronunciation">(প্যারাডাইগমাটিক)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Exemplary</div>
+                    <div class="bengali-meaning">আদর্শস্থানীয়, নমুনাস্বরূপ</div>
+                </div>
+                <div class="example">This case is paradigmatic of the larger problem.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Heuristic</div>
+                <div class="pronunciation">(হিউরিস্টিক)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Learning by discovery</div>
+                    <div class="bengali-meaning">আবিষ্কারমূলক</div>
+                </div>
+                <div class="example">They used a heuristic approach to problem-solving.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Canonical</div>
+                <div class="pronunciation">(ক্যানোনিক্যাল)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Standard, accepted</div>
+                    <div class="bengali-meaning">প্রামাণিক, স্বীকৃত</div>
+                </div>
+                <div class="example">The canonical texts of literature remain relevant.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Dogmatic</div>
+                <div class="pronunciation">(ডগম্যাটিক)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Stubborn in beliefs</div>
+                    <div class="bengali-meaning">গোঁড়ামিপূর্ণ, একগুঁয়ে</div>
+                </div>
+                <div class="example">His dogmatic stance prevented compromise.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Pragmatic</div>
+                <div class="pronunciation">(প্রাগম্যাটিক)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Practical</div>
+                    <div class="bengali-meaning">বাস্তবধর্মী, ব্যবহারিক</div>
+                </div>
+                <div class="example">A pragmatic solution was needed urgently.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Dialectic</div>
+                <div class="pronunciation">(ডায়ালেকটিক)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Logical discussion</div>
+                    <div class="bengali-meaning">দ্বান্দ্বিক আলোচনা</div>
+                </div>
+                <div class="example">The dialectic between tradition and progress continues.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Episodic</div>
+                <div class="pronunciation">(এপিসোডিক)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">In episodes</div>
+                    <div class="bengali-meaning">খণ্ডিত, পর্বে পর্বে</div>
+                </div>
+                <div class="example">His memory was episodic rather than continuous.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Phenomenological</div>
+                <div class="pronunciation">(ফেনোমেনোলজিক্যাল)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Study of experience</div>
+                    <div class="bengali-meaning">অভিজ্ঞতাতত্ত্বীয়</div>
+                </div>
+                <div class="example">A phenomenological approach to consciousness emerged.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Teleological</div>
+                <div class="pronunciation">(টেলিওলজিক্যাল)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Purpose-driven</div>
+                    <div class="bengali-meaning">উদ্দেশ্যমূলক</div>
+                </div>
+                <div class="example">The teleological argument suggests design in nature.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section political">
+        <div class="term-grid">
+            <div class="term-card">
+                <div class="term-name">Hegemony</div>
+                <div class="pronunciation">(হেজিমনি)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Dominance</div>
+                    <div class="bengali-meaning">আধিপত্য, প্রভুত্ব</div>
+                </div>
+                <div class="example">Cultural hegemony shapes public opinion.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Oligarchy</div>
+                <div class="pronunciation">(অলিগার্কি)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Rule by few</div>
+                    <div class="bengali-meaning">স্বল্পতন্ত্র, মুষ্টিমেয় শাসন</div>
+                </div>
+                <div class="example">The country was ruled by a wealthy oligarchy.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Plutocracy</div>
+                <div class="pronunciation">(প্লুটোক্র্যাসি)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Rule by wealthy</div>
+                    <div class="bengali-meaning">ধনীতন্ত্র</div>
+                </div>
+                <div class="example">Critics argued the nation had become a plutocracy.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Demagogue</div>
+                <div class="pronunciation">(ডেমাগগ)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Popular leader</div>
+                    <div class="bengali-meaning">জনপ্রিয় নেতা, উস্কানিদাতা</div>
+                </div>
+                <div class="example">The politician was accused of being a demagogue.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Populism</div>
+                <div class="pronunciation">(পপুলিজম)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Appeal to ordinary people</div>
+                    <div class="bengali-meaning">জনবাদ</div>
+                </div>
+                <div class="example">Populism gained strength during the economic crisis.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Bureaucracy</div>
+                <div class="pronunciation">(বিউরোক্র্যাসি)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Administrative system</div>
+                    <div class="bengali-meaning">আমলাতন্ত্র</div>
+                </div>
+                <div class="example">The bureaucracy slowed decision-making processes.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Autocracy</div>
+                <div class="pronunciation">(অটোক্র্যাসি)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Rule by one person</div>
+                    <div class="bengali-meaning">স্বৈরতন্ত্র</div>
+                </div>
+                <div class="example">The autocracy suppressed all opposition voices.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Totalitarian</div>
+                <div class="pronunciation">(টোটালিটেরিয়ান)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Complete control</div>
+                    <div class="bengali-meaning">সর্বগ্রাসী, সম্পূর্ণ নিয়ন্ত্রণ</div>
+                </div>
+                <div class="example">The totalitarian regime monitored every citizen.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Apartheid</div>
+                <div class="pronunciation">(আপার্টহাইড)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Racial separation</div>
+                    <div class="bengali-meaning">বর্ণবাদী বিচ্ছিন্নতা</div>
+                </div>
+                <div class="example">Apartheid created deep social divisions.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Zeitgeist</div>
+                <div class="pronunciation">(জাইটগাইস্ট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Spirit of the times</div>
+                    <div class="bengali-meaning">যুগপ্রবণতা, কালচেতনা</div>
+                </div>
+                <div class="example">The zeitgeist favored progressive reforms.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Bourgeoisie</div>
+                <div class="pronunciation">(বুর্জোয়া)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Middle class</div>
+                    <div class="bengali-meaning">মধ্যবিত্ত, বুর্জোয়া শ্রেণী</div>
+                </div>
+                <div class="example">The bourgeoisie dominated urban politics.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Proletariat</div>
+                <div class="pronunciation">(প্রোলিটেরিয়াত)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Working class</div>
+                    <div class="bengali-meaning">শ্রমিক শ্রেণী</div>
+                </div>
+                <div class="example">Marx wrote about the proletariat's struggle.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Misogyny</div>
+                <div class="pronunciation">(মিসগিনি)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Hatred of women</div>
+                    <div class="bengali-meaning">নারীবিদ্বেষ</div>
+                </div>
+                <div class="example">The candidate was criticized for his misogyny.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Xenophobia</div>
+                <div class="pronunciation">(জেনোফোবিয়া)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Fear of foreigners</div>
+                    <div class="bengali-meaning">বিদেশী ভীতি</div>
+                </div>
+                <div class="example">Xenophobia increased during the recession.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Nationalism</div>
+                <div class="pronunciation">(ন্যাশনালিজম)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Patriotic feeling</div>
+                    <div class="bengali-meaning">জাতীয়তাবাদ</div>
+                </div>
+                <div class="example">Extreme nationalism divided the region.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section cultural">
+        <div class="term-grid">
+            <div class="term-card">
+                <div class="term-name">Aesthetic</div>
+                <div class="pronunciation">(এসথেটিক)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Artistic beauty</div>
+                    <div class="bengali-meaning">নন্দনতাত্ত্বিক, শৈল্পিক</div>
+                </div>
+                <div class="example">Her aesthetic sensibility was remarkable.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Avant-garde</div>
+                <div class="pronunciation">(আভাঁ গার্দ)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Experimental</div>
+                    <div class="bengali-meaning">অগ্রগামী, পরীক্ষামূলক</div>
+                </div>
+                <div class="example">The avant-garde movement challenged conventions.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Bohemian</div>
+                <div class="pronunciation">(বোহেমিয়ান)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Unconventional artist</div>
+                    <div class="bengali-meaning">বোহেমিয়ান, শিল্পী জীবনধারা</div>
+                </div>
+                <div class="example">His bohemian lifestyle shocked conservative neighbors.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Renaissance</div>
+                <div class="pronunciation">(রেনেসাঁস)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Rebirth, revival</div>
+                    <div class="bengali-meaning">পুনর্জাগরণ</div>
+                </div>
+                <div class="example">The city experienced a cultural renaissance.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Baroque</div>
+                <div class="pronunciation">(বারোক)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Ornate style</div>
+                    <div class="bengali-meaning">অলঙ্কৃত শৈলী</div>
+                </div>
+                <div class="example">The baroque architecture impressed visitors.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Surreal</div>
+                <div class="pronunciation">(সারিয়েল)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Dreamlike</div>
+                    <div class="bengali-meaning">পরাবাস্তব, স্বপ্নের মতো</div>
+                </div>
+                <div class="example">The situation felt surreal and dreamlike.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Kitsch</div>
+                <div class="pronunciation">(কিচ)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Poor taste art</div>
+                    <div class="bengali-meaning">নিম্নরুচির শিল্প</div>
+                </div>
+                <div class="example">Critics dismissed the painting as mere kitsch.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Pastiche</div>
+                <div class="pronunciation">(প্যাস্টিচ)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Imitation</div>
+                    <div class="bengali-meaning">অনুকরণ, মিশ্র শৈলী</div>
+                </div>
+                <div class="example">The novel was a pastiche of earlier works.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Parody</div>
+                <div class="pronunciation">(প্যারোডি)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Humorous imitation</div>
+                    <div class="bengali-meaning">প্যারোডি, হাস্যকর অনুকরণ</div>
+                </div>
+                <div class="example">The film was a clever parody of action movies.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Satire</div>
+                <div class="pronunciation">(স্যাটায়ার)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Mockery for reform</div>
+                    <div class="bengali-meaning">ব্যঙ্গ, কটাক্ষ</div>
+                </div>
+                <div class="example">Swift's satire exposed social problems.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Allegory</div>
+                <div class="pronunciation">(অ্যালেগরি)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Symbolic story</div>
+                    <div class="bengali-meaning">রূপক কাহিনী</div>
+                </div>
+                <div class="example">The novel worked as a political allegory.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Metaphor</div>
+                <div class="pronunciation">(মেটাফোর)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Comparison</div>
+                    <div class="bengali-meaning">রূপক, উপমা</div>
+                </div>
+                <div class="example">Her life became a metaphor for struggle.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Irony</div>
+                <div class="pronunciation">(আইরনি)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Opposite meaning</div>
+                    <div class="bengali-meaning">ব্যঙ্গ, বিপরীত অর্থ</div>
+                </div>
+                <div class="example">The irony of the situation wasn't lost on him.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Juxtaposition</div>
+                <div class="pronunciation">(জাক্সটাপজিশন)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Side by side contrast</div>
+                    <div class="bengali-meaning">পাশাপাশি তুলনা</div>
+                </div>
+                <div class="example">The juxtaposition highlighted the differences.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Catharsis</div>
+                <div class="pronunciation">(ক্যাথারসিস)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Emotional release</div>
+                    <div class="bengali-meaning">মানসিক মুক্তি</div>
+                </div>
+                <div class="example">The tragedy provided emotional catharsis.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section psychological">
+        <div class="term-grid">
+            <div class="term-card">
+                <div class="term-name">Melancholia</div>
+                <div class="pronunciation">(মেল্যানকোলিয়া)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Deep sadness</div>
+                    <div class="bengali-meaning">গভীর বিষাদ</div>
+                </div>
+                <div class="example">Melancholia settled over the town after the tragedy.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Euphoria</div>
+                <div class="pronunciation">(ইউফোরিয়া)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Extreme happiness</div>
+                    <div class="bengali-meaning">পরমানন্দ</div>
+                </div>
+                <div class="example">The victory filled fans with euphoria.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Anxiety</div>
+                <div class="pronunciation">(অ্যাংজাইটি)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Worry, nervousness</div>
+                    <div class="bengali-meaning">উদ্বেগ, দুশ্চিন্তা</div>
+                </div>
+                <div class="example">Her anxiety about the interview was palpable.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Ennui</div>
+                <div class="pronunciation">(আনউই)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Boredom, listlessness</div>
+                    <div class="bengali-meaning">একঘেয়েমি, অবসাদ</div>
+                </div>
+                <div class="example">A sense of ennui pervaded the wealthy suburb.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Nostalgia</div>
+                <div class="pronunciation">(নসটালজিয়া)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Longing for the past</div>
+                    <div class="bengali-meaning">অতীতকাতরতা</div>
+                </div>
+                <div class="example">Nostalgia for childhood filled his memoirs.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Pathos</div>
+                <div class="pronunciation">(প্যাথোস)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Emotional appeal</div>
+                    <div class="bengali-meaning">আবেগময়তা, করুণা</div>
+                </div>
+                <div class="example">The speech was full of pathos and moved many.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Neurosis</div>
+                <div class="pronunciation">(নিউরোসিস)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Mental disorder</div>
+                    <div class="bengali-meaning">স্নায়বিক রোগ</div>
+                </div>
+                <div class="example">His neurosis about cleanliness was extreme.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Cathartic</div>
+                <div class="pronunciation">(ক্যাথারটিক)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Emotionally cleansing</div>
+                    <div class="bengali-meaning">মানসিক পরিশুদ্ধিকর</div>
+                </div>
+                <div class="example">Writing proved cathartic after the loss.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Vicarious</div>
+                <div class="pronunciation">(ভাইকেরিয়াস)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Experienced through others</div>
+                    <div class="bengali-meaning">পরোক্ষ, অন্যের মাধ্যমে</div>
+                </div>
+                <div class="example">She lived vicariously through her children's achievements.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Empathy</div>
+                <div class="pronunciation">(এমপ্যাথি)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Understanding others' feelings</div>
+                    <div class="bengali-meaning">সহানুভূতি</div>
+                </div>
+                <div class="example">His empathy made him an excellent counselor.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Apathy</div>
+                <div class="pronunciation">(অ্যাপ্যাথি)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Lack of interest</div>
+                    <div class="bengali-meaning">উদাসীনতা</div>
+                </div>
+                <div class="example">Political apathy concerned civic leaders.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Stoic</div>
+                <div class="pronunciation">(স্টোইক)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Unemotional</div>
+                    <div class="bengali-meaning">নির্বিকার, ধৈর্যশীল</div>
+                </div>
+                <div class="example">His stoic response surprised everyone.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Volatile</div>
+                <div class="pronunciation">(ভোলাটাইল)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Unstable, changeable</div>
+                    <div class="bengali-meaning">অস্থির, পরিবর্তনশীল</div>
+                </div>
+                <div class="example">Her volatile emotions made relationships difficult.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Resilient</div>
+                <div class="pronunciation">(রেজিলিয়েন্ট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Able to recover</div>
+                    <div class="bengali-meaning">স্থিতিস্থাপক, সহনশীল</div>
+                </div>
+                <div class="example">The resilient community rebuilt after disaster.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Introspective</div>
+                <div class="pronunciation">(ইন্ট্রোস্পেকটিভ)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Self-examining</div>
+                    <div class="bengali-meaning">আত্মনিরীক্ষণমূলক</div>
+                </div>
+                <div class="example">His introspective nature led to deep insights.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section scientific">
+        <div class="term-grid">
+            <div class="term-card">
+                <div class="term-name">Algorithm</div>
+                <div class="pronunciation">(অ্যালগোরিদম)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Step-by-step procedure</div>
+                    <div class="bengali-meaning">গাণিতিক প্রক্রিয়া</div>
+                </div>
+                <div class="example">The algorithm improved search results significantly.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Paradigm</div>
+                <div class="pronunciation">(প্যারাডাইম)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Model, pattern</div>
+                    <div class="bengali-meaning">দৃষ্টান্ত, মডেল</div>
+                </div>
+                <div class="example">The new paradigm revolutionized medical research.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Synthesis</div>
+                <div class="pronunciation">(সিনথেসিস)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Combination</div>
+                    <div class="bengali-meaning">সংশ্লেষণ, সমন্বয়</div>
+                </div>
+                <div class="example">The synthesis of ideas produced breakthrough insights.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Catalyst</div>
+                <div class="pronunciation">(ক্যাটালিস্ট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Accelerator</div>
+                    <div class="bengali-meaning">অনুঘটক, ত্বরণকারী</div>
+                </div>
+                <div class="example">The scandal was a catalyst for reform.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Symbiosis</div>
+                <div class="pronunciation">(সিমবায়োসিস)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Mutual benefit</div>
+                    <div class="bengali-meaning">সহাবস্থান, পারস্পরিক সম্পর্ক</div>
+                </div>
+                <div class="example">The symbiosis between species fascinated biologists.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Metamorphosis</div>
+                <div class="pronunciation">(মেটামরফোসিস)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Transformation</div>
+                    <div class="bengali-meaning">রূপান্তর</div>
+                </div>
+                <div class="example">The city underwent a complete metamorphosis.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Hypothesis</div>
+                <div class="pronunciation">(হাইপোথেসিস)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Educated guess</div>
+                    <div class="bengali-meaning">অনুমান, প্রকল্প</div>
+                </div>
+                <div class="example">Their hypothesis proved remarkably accurate.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Empirical</div>
+                <div class="pronunciation">(এমপিরিক্যাল)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Based on observation</div>
+                    <div class="bengali-meaning">পরীক্ষামূলক</div>
+                </div>
+                <div class="example">Empirical data supported the theory conclusively.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Quantum</div>
+                <div class="pronunciation">(কোয়ান্টাম)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Smallest unit</div>
+                    <div class="bengali-meaning">ক্ষুদ্রতম একক</div>
+                </div>
+                <div class="example">Quantum physics challenged classical understanding.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Exponential</div>
+                <div class="pronunciation">(এক্সপোনেনশিয়াল)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Rapid increase</div>
+                    <div class="bengali-meaning">সূচকীয়, দ্রুত বৃদ্ধি</div>
+                </div>
+                <div class="example">Technology adoption showed exponential growth.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Genomic</div>
+                <div class="pronunciation">(জেনোমিক)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Related to genes</div>
+                    <div class="bengali-meaning">জিনগত</div>
+                </div>
+                <div class="example">Genomic research opened new medical frontiers.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Nanotechnology</div>
+                <div class="pronunciation">(ন্যানোটেকনোলজি)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Molecular engineering</div>
+                    <div class="bengali-meaning">অণুপ্রযুক্তি</div>
+                </div>
+                <div class="example">Nanotechnology promises revolutionary applications.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Biodiversity</div>
+                <div class="pronunciation">(বায়োডাইভার্সিটি)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Variety of life</div>
+                    <div class="bengali-meaning">জীববৈচিত্র্য</div>
+                </div>
+                <div class="example">Climate change threatens global biodiversity.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Sustainable</div>
+                <div class="pronunciation">(সাস্টেনেবল)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Environmentally friendly</div>
+                    <div class="bengali-meaning">টেকসই</div>
+                </div>
+                <div class="example">Sustainable practices became business imperatives.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Innovation</div>
+                <div class="pronunciation">(ইনোভেশন)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">New idea</div>
+                    <div class="bengali-meaning">উদ্ভাবন, নতুনত্ব</div>
+                </div>
+                <div class="example">Innovation drives economic competitiveness.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section legal">
+        <div class="term-grid">
+            <div class="term-card">
+                <div class="term-name">Jurisprudence</div>
+                <div class="pronunciation">(জুরিসপ্রুডেন্স)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Legal philosophy</div>
+                    <div class="bengali-meaning">আইনশাস্ত্র</div>
+                </div>
+                <div class="example">His expertise in jurisprudence was widely recognized.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Precedent</div>
+                <div class="pronunciation">(প্রেসেডেন্ট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Previous example</div>
+                    <div class="bengali-meaning">নজির, পূর্ব দৃষ্টান্ত</div>
+                </div>
+                <div class="example">The court decision set an important precedent.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Litigation</div>
+                <div class="pronunciation">(লিটিগেশন)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Legal proceedings</div>
+                    <div class="bengali-meaning">মামলা, আইনি প্রক্রিয়া</div>
+                </div>
+                <div class="example">The litigation lasted several years.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Jurisdiction</div>
+                <div class="pronunciation">(জুরিসডিকশন)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Legal authority</div>
+                    <div class="bengali-meaning">এখতিয়ার, আইনি ক্ষমতা</div>
+                </div>
+                <div class="example">The case fell outside their jurisdiction.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Subpoena</div>
+                <div class="pronunciation">(সাবপিনা)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Legal summons</div>
+                    <div class="bengali-meaning">আদালতি তলব</div>
+                </div>
+                <div class="example">She received a subpoena to testify.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Affidavit</div>
+                <div class="pronunciation">(অ্যাফিডেভিট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Sworn statement</div>
+                    <div class="bengali-meaning">শপথপত্র, হলফনামা</div>
+                </div>
+                <div class="example">The affidavit contained crucial evidence.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Arbitration</div>
+                <div class="pronunciation">(আরবিট্রেশন)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Third-party judgment</div>
+                    <div class="bengali-meaning">সালিশি, মধ্যস্থতা</div>
+                </div>
+                <div class="example">They chose arbitration over court proceedings.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Injunction</div>
+                <div class="pronunciation">(ইনজাংশন)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Court order</div>
+                    <div class="bengali-meaning">আদালতের নিষেধাজ্ঞা</div>
+                </div>
+                <div class="example">The judge issued an injunction against construction.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Indictment</div>
+                <div class="pronunciation">(ইনডাইটমেন্ট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Formal charge</div>
+                    <div class="bengali-meaning">অভিযোগপত্র</div>
+                </div>
+                <div class="example">The grand jury issued an indictment.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Acquittal</div>
+                <div class="pronunciation">(অ্যাকুইট্যাল)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Not guilty verdict</div>
+                    <div class="bengali-meaning">খালাস, নির্দোষ ঘোষণা</div>
+                </div>
+                <div class="example">The acquittal surprised legal observers.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Plaintiff</div>
+                <div class="pronunciation">(প্লেইনটিফ)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Person suing</div>
+                    <div class="bengali-meaning">বাদী, মামলাকারী</div>
+                </div>
+                <div class="example">The plaintiff demanded substantial damages.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Defendant</div>
+                <div class="pronunciation">(ডিফেনডেন্ট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Person being sued</div>
+                    <div class="bengali-meaning">আসামী, বিবাদী</div>
+                </div>
+                <div class="example">The defendant maintained his innocence throughout.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Testimony</div>
+                <div class="pronunciation">(টেস্টিমনি)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Evidence given</div>
+                    <div class="bengali-meaning">সাক্ষ্য, প্রমাণ</div>
+                </div>
+                <div class="example">Her testimony proved crucial to the case.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Statute</div>
+                <div class="pronunciation">(স্ট্যাচুট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Written law</div>
+                    <div class="bengali-meaning">লিখিত আইন, বিধি</div>
+                </div>
+                <div class="example">The statute clearly prohibited such actions.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Amendment</div>
+                <div class="pronunciation">(অ্যামেন্ডমেন্ট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Change to law</div>
+                    <div class="bengali-meaning">সংশোধনী</div>
+                </div>
+                <div class="example">The constitutional amendment passed narrowly.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section economic">
+        <div class="term-grid">
+            <div class="term-card">
+                <div class="term-name">Capitalism</div>
+                <div class="pronunciation">(ক্যাপিটালিজম)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Free market system</div>
+                    <div class="bengali-meaning">পুঁজিবাদ</div>
+                </div>
+                <div class="example">Capitalism transformed global trade patterns.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Socialism</div>
+                <div class="pronunciation">(সোশ্যালিজম)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Government ownership</div>
+                    <div class="bengali-meaning">সমাজতন্ত্র</div>
+                </div>
+                <div class="example">The country experimented with democratic socialism.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Recession</div>
+                <div class="pronunciation">(রিসেশন)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Economic decline</div>
+                    <div class="bengali-meaning">মন্দা, অর্থনৈতিক পতন</div>
+                </div>
+                <div class="example">The recession affected unemployment rates dramatically.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Inflation</div>
+                <div class="pronunciation">(ইনফ্লেশন)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Rising prices</div>
+                    <div class="bengali-meaning">মূল্যস্ফীতি</div>
+                </div>
+                <div class="example">Inflation eroded middle-class purchasing power.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Deflation</div>
+                <div class="pronunciation">(ডিফ্লেশন)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Falling prices</div>
+                    <div class="bengali-meaning">মূল্যহ্রাস</div>
+                </div>
+                <div class="example">Deflation threatened economic recovery efforts.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Monopoly</div>
+                <div class="pronunciation">(মোনোপলি)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Single seller</div>
+                    <div class="bengali-meaning">একচেটিয়া ব্যবসা</div>
+                </div>
+                <div class="example">The company held a monopoly on telecommunications.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Oligopoly</div>
+                <div class="pronunciation">(অলিগোপলি)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Few sellers</div>
+                    <div class="bengali-meaning">স্বল্প বিক্রেতার বাজার</div>
+                </div>
+                <div class="example">The airline industry operates as an oligopoly.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Subsidiary</div>
+                <div class="pronunciation">(সাবসিডিয়ারি)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Branch company</div>
+                    <div class="bengali-meaning">শাখা প্রতিষ্ঠান</div>
+                </div>
+                <div class="example">The subsidiary handled international operations.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Conglomerate</div>
+                <div class="pronunciation">(কনগ্লোমারেট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Large corporation</div>
+                    <div class="bengali-meaning">বৃহৎ প্রতিষ্ঠান</div>
+                </div>
+                <div class="example">The media conglomerate owns multiple networks.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Entrepreneurship</div>
+                <div class="pronunciation">(আন্ট্রাপ্রেনিউরশিপ)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Business creation</div>
+                    <div class="bengali-meaning">উদ্যোক্তা</div>
+                </div>
+                <div class="example">Entrepreneurship drives innovation and job creation.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Venture</div>
+                <div class="pronunciation">(ভেঞ্চার)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Risky business</div>
+                    <div class="bengali-meaning">ঝুঁকিপূর্ণ ব্যবসা</div>
+                </div>
+                <div class="example">The venture capital firm funded startups.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Portfolio</div>
+                <div class="pronunciation">(পোর্টফোলিও)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Investment collection</div>
+                    <div class="bengali-meaning">বিনিয়োগের সংকলন</div>
+                </div>
+                <div class="example">Her investment portfolio performed well this year.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Dividend</div>
+                <div class="pronunciation">(ডিভিডেন্ড)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Profit share</div>
+                    <div class="bengali-meaning">লভ্যাংশ</div>
+                </div>
+                <div class="example">Shareholders received a generous dividend payment.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Equity</div>
+                <div class="pronunciation">(ইকুইটি)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Ownership share</div>
+                    <div class="bengali-meaning">ইকুইটি, মালিকানা অংশ</div>
+                </div>
+                <div class="example">The equity market showed strong performance.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Leverage</div>
+                <div class="pronunciation">(লিভারেজ)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Using borrowed money</div>
+                    <div class="bengali-meaning">ঋণের সাহায্যে বিনিয়োগ</div>
+                </div>
+                <div class="example">The company used leverage to expand operations.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section religious">
+        <div class="term-grid">
+            <div class="term-card">
+                <div class="term-name">Theology</div>
+                <div class="pronunciation">(থিওলজি)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Study of religion</div>
+                    <div class="bengali-meaning">ধর্মতত্ত্ব</div>
+                </div>
+                <div class="example">His theology degree prepared him for ministry.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Secular</div>
+                <div class="pronunciation">(সেকুলার)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Non-religious</div>
+                    <div class="bengali-meaning">ধর্মনিরপেক্ষ</div>
+                </div>
+                <div class="example">The secular approach appealed to diverse audiences.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Sacred</div>
+                <div class="pronunciation">(সেক্রেড)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Holy</div>
+                    <div class="bengali-meaning">পবিত্র, পুণ্য</div>
+                </div>
+                <div class="example">The sacred texts guided their moral decisions.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Profane</div>
+                <div class="pronunciation">(প্রোফেইন)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Worldly, unholy</div>
+                    <div class="bengali-meaning">জাগতিক, অপবিত্র</div>
+                </div>
+                <div class="example">He struggled between sacred and profane desires.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Doctrine</div>
+                <div class="pronunciation">(ডকট্রিন)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Teaching, belief</div>
+                    <div class="bengali-meaning">মতবাদ, শিক্ষা</div>
+                </div>
+                <div class="example">The religious doctrine shaped community values.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Heresy</div>
+                <div class="pronunciation">(হেরেসি)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Contrary belief</div>
+                    <div class="bengali-meaning">ধর্মদ্রোহিতা</div>
+                </div>
+                <div class="example">His ideas were condemned as heresy.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Orthodox</div>
+                <div class="pronunciation">(অর্থোডক্স)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Traditional</div>
+                    <div class="bengali-meaning">গোঁড়া, ঐতিহ্যগত</div>
+                </div>
+                <div class="example">Orthodox believers resisted modernization efforts.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Dogma</div>
+                <div class="pronunciation">(ডগমা)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Established belief</div>
+                    <div class="bengali-meaning">অন্ধবিশ্বাস, গোঁড়া মত</div>
+                </div>
+                <div class="example">Religious dogma influenced political decisions.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Blasphemy</div>
+                <div class="pronunciation">(ব্ল্যাসফেমি)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Disrespect to sacred</div>
+                    <div class="bengali-meaning">ধর্মনিন্দা</div>
+                </div>
+                <div class="example">The artist was accused of blasphemy.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Pilgrimage</div>
+                <div class="pronunciation">(পিলগ্রিমেজ)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Religious journey</div>
+                    <div class="bengali-meaning">তীর্থযাত্রা</div>
+                </div>
+                <div class="example">The pilgrimage transformed his spiritual outlook.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Martyrdom</div>
+                <div class="pronunciation">(মার্টারডম)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Dying for beliefs</div>
+                    <div class="bengali-meaning">শহীদত্ব</div>
+                </div>
+                <div class="example">She achieved martyrdom for her religious convictions.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Ascetic</div>
+                <div class="pronunciation">(অ্যাসেটিক)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Self-denying</div>
+                    <div class="bengali-meaning">তপস্বী, সন্ন্যাসী</div>
+                </div>
+                <div class="example">The ascetic lifestyle appealed to few followers.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Mystical</div>
+                <div class="pronunciation">(মিস্টিক্যাল)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Spiritual mystery</div>
+                    <div class="bengali-meaning">রহস্যময়, আধ্যাত্মিক</div>
+                </div>
+                <div class="example">His mystical experiences defied rational explanation.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Evangelical</div>
+                <div class="pronunciation">(ইভানজেলিক্যাল)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Gospel-focused</div>
+                    <div class="bengali-meaning">সুসমাচার প্রচারক</div>
+                </div>
+                <div class="example">The evangelical movement gained political influence.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Fundamentalist</div>
+                <div class="pronunciation">(ফান্ডামেন্টালিস্ট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Strict interpreter</div>
+                    <div class="bengali-meaning">মৌলবাদী</div>
+                </div>
+                <div class="example">Fundamentalist interpretations sparked theological debates.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section complex">
+        <div class="term-grid">
+            <div class="term-card">
+                <div class="term-name">Exacerbate</div>
+                <div class="pronunciation">(এক্সাসারবেট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Make worse</div>
+                    <div class="bengali-meaning">আরো খারাপ করা</div>
+                </div>
+                <div class="example">The policy change exacerbated existing tensions.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Ameliorate</div>
+                <div class="pronunciation">(অ্যামেলিওরেট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Improve</div>
+                    <div class="bengali-meaning">উন্নতি করা</div>
+                </div>
+                <div class="example">New programs ameliorated living conditions.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Corroborate</div>
+                <div class="pronunciation">(করোবরেট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Confirm</div>
+                    <div class="bengali-meaning">সমর্থন করা, প্রমাণ করা</div>
+                </div>
+                <div class="example">Witnesses corroborated his version of events.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Obfuscate</div>
+                <div class="pronunciation">(অবফাসকেট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Confuse deliberately</div>
+                    <div class="bengali-meaning">অস্পষ্ট করা, গোলমেল করা</div>
+                </div>
+                <div class="example">The politician tried to obfuscate the real issues.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Elucidate</div>
+                <div class="pronunciation">(এলুসিডেট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Explain clearly</div>
+                    <div class="bengali-meaning">স্পষ্ট করা, ব্যাখ্যা করা</div>
+                </div>
+                <div class="example">The professor elucidated complex theories brilliantly.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Capitulate</div>
+                <div class="pronunciation">(ক্যাপিচুলেট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Surrender</div>
+                    <div class="bengali-meaning">আত্মসমর্পণ করা</div>
+                </div>
+                <div class="example">The opposition finally capitulated to pressure.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Vindicate</div>
+                <div class="pronunciation">(ভিন্ডিকেট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Prove right</div>
+                    <div class="bengali-meaning">সমর্থন করা, নির্দোষ প্রমাণ করা</div>
+                </div>
+                <div class="example">New evidence vindicated her original position.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Repudiate</div>
+                <div class="pronunciation">(রিপিউডিয়েট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Reject</div>
+                    <div class="bengali-meaning">প্রত্যাখ্যান করা, অস্বীকার করা</div>
+                </div>
+                <div class="example">The leader repudiated his earlier statements.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Perpetuate</div>
+                <div class="pronunciation">(পারপেচুয়েট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Continue</div>
+                    <div class="bengali-meaning">চালিয়ে রাখা, স্থায়ী করা</div>
+                </div>
+                <div class="example">The system perpetuated existing inequalities.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Circumvent</div>
+                <div class="pronunciation">(সারকামভেন্ট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Avoid</div>
+                    <div class="bengali-meaning">এড়িয়ে যাওয়া, পাশ কাটানো</div>
+                </div>
+                <div class="example">They found ways to circumvent the regulations.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Insinuate</div>
+                <div class="pronunciation">(ইনসিনুয়েট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Suggest indirectly</div>
+                    <div class="bengali-meaning">ইঙ্গিত করা, পরোক্ষভাবে বলা</div>
+                </div>
+                <div class="example">She insinuated that he was lying.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Articulate</div>
+                <div class="pronunciation">(আর্টিকুলেট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Express clearly</div>
+                    <div class="bengali-meaning">স্পষ্টভাবে প্রকাশ করা</div>
+                </div>
+                <div class="example">He articulated his concerns eloquently.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Substantiate</div>
+                <div class="pronunciation">(সাবস্ট্যানশিয়েট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Provide evidence</div>
+                    <div class="bengali-meaning">প্রমাণ করা, সত্যতা দেওয়া</div>
+                </div>
+                <div class="example">The claims need to be substantiated with data.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Proliferate</div>
+                <div class="pronunciation">(প্রোলিফারেট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Multiply rapidly</div>
+                    <div class="bengali-meaning">দ্রুত বৃদ্ধি পাওয়া</div>
+                </div>
+                <div class="example">Social media platforms proliferated rapidly.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Oscillate</div>
+                <div class="pronunciation">(অসিলেট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Swing back and forth</div>
+                    <div class="bengali-meaning">দোদুল্যমান হওয়া</div>
+                </div>
+                <div class="example">Public opinion oscillated between extremes.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Transcend</div>
+                <div class="pronunciation">(ট্র্যানসেন্ড)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Go beyond</div>
+                    <div class="bengali-meaning">অতিক্রম করা, ছাড়িয়ে যাওয়া</div>
+                </div>
+                <div class="example">Great art transcends cultural boundaries.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Emanate</div>
+                <div class="pronunciation">(এম্যানেট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Come forth</div>
+                    <div class="bengali-meaning">নিঃসৃত হওয়া, উৎপন্ন হওয়া</div>
+                </div>
+                <div class="example">Confidence emanated from her every gesture.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section rare">
+        <div class="term-grid">
+            <div class="term-card">
+                <div class="term-name">Sanguine</div>
+                <div class="pronunciation">(স্যাঙ্গুইন)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Optimistic</div>
+                    <div class="bengali-meaning">আশাবাদী, প্রফুল্ল</div>
+                </div>
+                <div class="example">Despite setbacks, she remained sanguine about success.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Perfunctory</div>
+                <div class="pronunciation">(পারফাংটরি)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Done carelessly</div>
+                    <div class="bengali-meaning">আনুষ্ঠানিক, অযত্নে করা</div>
+                </div>
+                <div class="example">His perfunctory apology convinced nobody.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Magnanimous</div>
+                <div class="pronunciation">(ম্যাগন্যানিমাস)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Generous in spirit</div>
+                    <div class="bengali-meaning">উদার, মহানুভব</div>
+                </div>
+                <div class="example">The leader's magnanimous gesture surprised critics.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Laconic</div>
+                <div class="pronunciation">(লাকনিক)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Using few words</div>
+                    <div class="bengali-meaning">মিতভাষী, সংক্ষিপ্ত</div>
+                </div>
+                <div class="example">His laconic responses frustrated reporters.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Gregarious</div>
+                <div class="pronunciation">(গ্রেগারিয়াস)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Sociable</div>
+                    <div class="bengali-meaning">সামাজিক, মিশুক</div>
+                </div>
+                <div class="example">Her gregarious personality made her popular.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Fastidious</div>
+                <div class="pronunciation">(ফ্যাস্টিডিয়াস)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Very careful about details</div>
+                    <div class="bengali-meaning">নিখুঁততাকামী, সূক্ষ্মদর্শী</div>
+                </div>
+                <div class="example">The fastidious editor caught every error.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Ebullient</div>
+                <div class="pronunciation">(এবুলিয়েন্ট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Enthusiastic</div>
+                    <div class="bengali-meaning">উৎসাহী, প্রাণবন্ত</div>
+                </div>
+                <div class="example">Her ebullient personality energized the team.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Diffident</div>
+                <div class="pronunciation">(ডিফিডেন্ট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Lacking confidence</div>
+                    <div class="bengali-meaning">আত্মবিশ্বাসহীন, লাজুক</div>
+                </div>
+                <div class="example">His diffident manner belied his expertise.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Candid</div>
+                <div class="pronunciation">(ক্যান্ডিড)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Honest, frank</div>
+                    <div class="bengali-meaning">সৎ, খোলামেলা</div>
+                </div>
+                <div class="example">She gave a candid assessment of problems.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Bellicose</div>
+                <div class="pronunciation">(বেলিকোস)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Aggressive</div>
+                    <div class="bengali-meaning">যুদ্ধপ্রিয়, আক্রমণাত্মক</div>
+                </div>
+                <div class="example">The bellicose rhetoric escalated tensions.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Acrimonious</div>
+                <div class="pronunciation">(অ্যাক্রিমনিয়াস)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Bitter</div>
+                    <div class="bengali-meaning">কটু, তিক্ত</div>
+                </div>
+                <div class="example">The acrimonious debate divided the party.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Vitriolic</div>
+                <div class="pronunciation">(ভিট্রিওলিক)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Harshly critical</div>
+                    <div class="bengali-meaning">তীক্ষ্ণ সমালোচনামূলক</div>
+                </div>
+                <div class="example">His vitriolic comments sparked controversy.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Querulous</div>
+                <div class="pronunciation">(কোয়েরুলাস)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Complaining</div>
+                    <div class="bengali-meaning">অভিযোগপ্রবণ, বিরক্তিকর</div>
+                </div>
+                <div class="example">The querulous customer annoyed staff members.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Perspicacious</div>
+                <div class="pronunciation">(পারস্পিকেশাস)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Having insight</div>
+                    <div class="bengali-meaning">বুদ্ধিমান, তীক্ষ্ণদর্শী</div>
+                </div>
+                <div class="example">Her perspicacious analysis impressed colleagues.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Truculent</div>
+                <div class="pronunciation">(ট্রাকুলেন্ট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Aggressively defiant</div>
+                    <div class="bengali-meaning">হঠকারী, আক্রমণাত্মক</div>
+                </div>
+                <div class="example">His truculent attitude alienated supporters.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section nature">
+        <div class="term-grid">
+            <div class="term-card">
+                <div class="term-name">Ecosystem</div>
+                <div class="pronunciation">(ইকোসিস্টেম)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Environmental system</div>
+                    <div class="bengali-meaning">বাস্তুতন্ত্র</div>
+                </div>
+                <div class="example">The fragile ecosystem required careful protection.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Biodegradable</div>
+                <div class="pronunciation">(বায়োডিগ্রেডেবল)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Naturally decomposing</div>
+                    <div class="bengali-meaning">প্রাকৃতিক ক্ষয়যোগ্য</div>
+                </div>
+                <div class="example">Biodegradable packaging reduced environmental impact.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Photosynthesis</div>
+                <div class="pronunciation">(ফটোসিনথেসিস)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Plant energy production</div>
+                    <div class="bengali-meaning">সালোকসংশ্লেষণ</div>
+                </div>
+                <div class="example">Photosynthesis converts sunlight into chemical energy.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Deforestation</div>
+                <div class="pronunciation">(ডিফরেস্টেশন)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Forest removal</div>
+                    <div class="bengali-meaning">বনধ্বংস</div>
+                </div>
+                <div class="example">Deforestation accelerated climate change effects.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Urbanization</div>
+                <div class="pronunciation">(আরবানাইজেশন)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">City development</div>
+                    <div class="bengali-meaning">নগরায়ণ</div>
+                </div>
+                <div class="example">Rapid urbanization stressed natural resources.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Conservation</div>
+                <div class="pronunciation">(কনজারভেশন)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Protection</div>
+                    <div class="bengali-meaning">সংরক্ষণ</div>
+                </div>
+                <div class="example">Wildlife conservation required international cooperation.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Extinction</div>
+                <div class="pronunciation">(এক্সটিংশন)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Complete disappearance</div>
+                    <div class="bengali-meaning">বিলুপ্তি</div>
+                </div>
+                <div class="example">Species extinction rates alarmed scientists.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Migration</div>
+                <div class="pronunciation">(মাইগ্রেশন)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Movement to new area</div>
+                    <div class="bengali-meaning">অভিপ্রয়াণ</div>
+                </div>
+                <div class="example">Bird migration patterns shifted with climate.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Symbiotic</div>
+                <div class="pronunciation">(সিমবায়োটিক)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Mutually beneficial</div>
+                    <div class="bengali-meaning">পারস্পরিক উপকারী</div>
+                </div>
+                <div class="example">Symbiotic relationships sustained forest health.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Predator</div>
+                <div class="pronunciation">(প্রেডেটর)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Hunter</div>
+                    <div class="bengali-meaning">শিকারী</div>
+                </div>
+                <div class="example">The predator maintained ecological balance.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Herbivorous</div>
+                <div class="pronunciation">(হার্বিভোরাস)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Plant-eating</div>
+                    <div class="bengali-meaning">তৃণভোজী</div>
+                </div>
+                <div class="example">Herbivorous animals shaped grassland landscapes.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Carnivorous</div>
+                <div class="pronunciation">(কার্নিভোরাস)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Meat-eating</div>
+                    <div class="bengali-meaning">মাংসাশী</div>
+                </div>
+                <div class="example">Carnivorous plants fascinated botanical researchers.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Adaptation</div>
+                <div class="pronunciation">(অ্যাডাপটেশন)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Adjustment to environment</div>
+                    <div class="bengali-meaning">অভিযোজন</div>
+                </div>
+                <div class="example">Species adaptation enabled survival.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Evolution</div>
+                <div class="pronunciation">(ইভোলিউশন)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Gradual development</div>
+                    <div class="bengali-meaning">বিবর্তন</div>
+                </div>
+                <div class="example">Evolution explained species diversity patterns.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Pollination</div>
+                <div class="pronunciation">(পলিনেশন)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Plant reproduction process</div>
+                    <div class="bengali-meaning">পরাগায়ণ</div>
+                </div>
+                <div class="example">Bee pollination supported agricultural productivity.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section medical">
+        <div class="term-grid">
+            <div class="term-card">
+                <div class="term-name">Diagnosis</div>
+                <div class="pronunciation">(ডায়াগনোসিস)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Medical identification</div>
+                    <div class="bengali-meaning">রোগ নির্ণয়</div>
+                </div>
+                <div class="example">The diagnosis required extensive testing.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Prognosis</div>
+                <div class="pronunciation">(প্রগনোসিস)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Medical prediction</div>
+                    <div class="bengali-meaning">রোগের পূর্বাভাস</div>
+                </div>
+                <div class="example">The prognosis remained cautiously optimistic.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Therapeutic</div>
+                <div class="pronunciation">(থেরাপিউটিক)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Healing</div>
+                    <div class="bengali-meaning">চিকিৎসামূলক</div>
+                </div>
+                <div class="example">Therapeutic interventions improved patient outcomes.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Prophylactic</div>
+                <div class="pronunciation">(প্রোফাইল্যাকটিক)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Preventive</div>
+                    <div class="bengali-meaning">প্রতিরোধমূলক</div>
+                </div>
+                <div class="example">Prophylactic measures prevented disease spread.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Pathogen</div>
+                <div class="pronunciation">(প্যাথোজেন)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Disease-causing organism</div>
+                    <div class="bengali-meaning">রোগজীবাণু</div>
+                </div>
+                <div class="example">The pathogen resisted standard treatments.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Immunity</div>
+                <div class="pronunciation">(ইমিউনিটি)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Disease resistance</div>
+                    <div class="bengali-meaning">রোগ প্রতিরোধ ক্ষমতা</div>
+                </div>
+                <div class="example">Vaccination enhanced natural immunity.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Epidemic</div>
+                <div class="pronunciation">(এপিডেমিক)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Widespread disease</div>
+                    <div class="bengali-meaning">মহামারী</div>
+                </div>
+                <div class="example">The epidemic strained healthcare systems.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Pandemic</div>
+                <div class="pronunciation">(প্যানডেমিক)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Global disease outbreak</div>
+                    <div class="bengali-meaning">বিশ্বব্যাপী মহামারী</div>
+                </div>
+                <div class="example">The pandemic transformed social behaviors.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Contagious</div>
+                <div class="pronunciation">(কনটেজিয়াস)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Easily spread</div>
+                    <div class="bengali-meaning">সংক্রামক</div>
+                </div>
+                <div class="example">The contagious disease required quarantine measures.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Chronic</div>
+                <div class="pronunciation">(ক্রনিক)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Long-lasting</div>
+                    <div class="bengali-meaning">দীর্ঘমেয়াদী</div>
+                </div>
+                <div class="example">Chronic conditions needed ongoing management.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Acute</div>
+                <div class="pronunciation">(একিউট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Sudden, severe</div>
+                    <div class="bengali-meaning">তীব্র, আকস্মিক</div>
+                </div>
+                <div class="example">Acute symptoms demanded immediate attention.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Benign</div>
+                <div class="pronunciation">(বেনাইন)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Not harmful</div>
+                    <div class="bengali-meaning">ক্ষতিকর নয়</div>
+                </div>
+                <div class="example">The tumor was fortunately benign.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Malignant</div>
+                <div class="pronunciation">(ম্যালিগন্যান্ট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Harmful, cancerous</div>
+                    <div class="bengali-meaning">ক্ষতিকর, ক্যান্সারযুক্ত</div>
+                </div>
+                <div class="example">Malignant cells spread throughout the body.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Syndrome</div>
+                <div class="pronunciation">(সিনড্রোম)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Group of symptoms</div>
+                    <div class="bengali-meaning">রোগলক্ষণের সমষ্টি</div>
+                </div>
+                <div class="example">The syndrome affected multiple organ systems.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Metabolism</div>
+                <div class="pronunciation">(মেটাবলিজম)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Body's chemical processes</div>
+                    <div class="bengali-meaning">বিপাক</div>
+                </div>
+                <div class="example">Exercise boosted metabolic rate significantly.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section culinary">
+        <div class="term-grid">
+            <div class="term-card">
+                <div class="term-name">Gastronomy</div>
+                <div class="pronunciation">(গ্যাস্ট্রোনমি)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Art of cooking</div>
+                    <div class="bengali-meaning">রান্নাশিল্প</div>
+                </div>
+                <div class="example">The restaurant elevated gastronomy to art.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Cuisine</div>
+                <div class="pronunciation">(কুইজিন)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Style of cooking</div>
+                    <div class="bengali-meaning">রান্নার ধরন</div>
+                </div>
+                <div class="example">French cuisine influenced global cooking.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Delicacy</div>
+                <div class="pronunciation">(ডেলিকেসি)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Fine food</div>
+                    <div class="bengali-meaning">সুস্বাদু খাবার</div>
+                </div>
+                <div class="example">The local delicacy attracted food tourists.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Palate</div>
+                <div class="pronunciation">(প্যালেট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Sense of taste</div>
+                    <div class="bengali-meaning">স্বাদের অনুভূতি</div>
+                </div>
+                <div class="example">Her refined palate detected subtle flavors.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Marinade</div>
+                <div class="pronunciation">(মারিনেড)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Flavoring liquid</div>
+                    <div class="bengali-meaning">মসলার রস</div>
+                </div>
+                <div class="example">The marinade tenderized the meat perfectly.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Sauté</div>
+                <div class="pronunciation">(সটে)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Quick fry</div>
+                    <div class="bengali-meaning">দ্রুত ভাজা</div>
+                </div>
+                <div class="example">Sauté the vegetables until crisp.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Garnish</div>
+                <div class="pronunciation">(গার্নিশ)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Decoration</div>
+                    <div class="bengali-meaning">সাজসজ্জা</div>
+                </div>
+                <div class="example">The colorful garnish enhanced presentation.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Appetizer</div>
+                <div class="pronunciation">(অ্যাপেটাইজার)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Starter</div>
+                    <div class="bengali-meaning">ক্ষুধা বর্ধক</div>
+                </div>
+                <div class="example">The creative appetizer impressed dinner guests.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Entrée</div>
+                <div class="pronunciation">(আঁত্রে)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Main course</div>
+                    <div class="bengali-meaning">প্রধান খাবার</div>
+                </div>
+                <div class="example">The seafood entrée was expertly prepared.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Dessert</div>
+                <div class="pronunciation">(ডেজার্ট)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Sweet course</div>
+                    <div class="bengali-meaning">মিষ্টি খাবার</div>
+                </div>
+                <div class="example">The chocolate dessert concluded the meal.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Vintage</div>
+                <div class="pronunciation">(ভিনটেজ)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Wine year</div>
+                    <div class="bengali-meaning">মদের বছর</div>
+                </div>
+                <div class="example">The vintage wine complemented the meal.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Sommelier</div>
+                <div class="pronunciation">(সোমেলিয়ার)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Wine expert</div>
+                    <div class="bengali-meaning">মদ বিশেষজ্ঞ</div>
+                </div>
+                <div class="example">The sommelier recommended perfect pairings.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Epicurean</div>
+                <div class="pronunciation">(এপিকিউরিয়ান)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Food lover</div>
+                    <div class="bengali-meaning">খাদ্যরসিক</div>
+                </div>
+                <div class="example">His epicurean tastes demanded finest ingredients.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Culinary</div>
+                <div class="pronunciation">(কুলিনারি)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Related to cooking</div>
+                    <div class="bengali-meaning">রান্না সংক্রান্ত</div>
+                </div>
+                <div class="example">Culinary schools taught traditional techniques.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Artisanal</div>
+                <div class="pronunciation">(আর্টিজানাল)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Handcrafted</div>
+                    <div class="bengali-meaning">হস্তনির্মিত</div>
+                </div>
+                <div class="example">Artisanal breads commanded premium prices.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section modern">
+        <div class="term-grid">
+            <div class="term-card">
+                <div class="term-name">Digital</div>
+                <div class="pronunciation">(ডিজিটাল)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Electronic</div>
+                    <div class="bengali-meaning">ডিজিটাল, ইলেকট্রনিক</div>
+                </div>
+                <div class="example">Digital transformation revolutionized business operations.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Virtual</div>
+                <div class="pronunciation">(ভার্চুয়াল)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Computer-simulated</div>
+                    <div class="bengali-meaning">কৃত্রিম, ভার্চুয়াল</div>
+                </div>
+                <div class="example">Virtual meetings became standard practice.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Interface</div>
+                <div class="pronunciation">(ইন্টারফেস)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Connection point</div>
+                    <div class="bengali-meaning">সংযোগস্থল</div>
+                </div>
+                <div class="example">The user interface simplified complex processes.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Protocol</div>
+                <div class="pronunciation">(প্রোটোকল)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Standard procedure</div>
+                    <div class="bengali-meaning">প্রক্রিয়া, বিধি</div>
+                </div>
+                <div class="example">Network protocols ensured secure data transmission.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Bandwidth</div>
+                <div class="pronunciation">(ব্যান্ডউইথ)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Data capacity</div>
+                    <div class="bengali-meaning">তথ্য প্রেরণ ক্ষমতা</div>
+                </div>
+                <div class="example">Higher bandwidth supported video conferencing.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Cloud</div>
+                <div class="pronunciation">(ক্লাউড)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Online storage</div>
+                    <div class="bengali-meaning">অনলাইন সংরক্ষণ</div>
+                </div>
+                <div class="example">Cloud computing reduced infrastructure costs.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Cybersecurity</div>
+                <div class="pronunciation">(সাইবার সিকিউরিটি)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Digital protection</div>
+                    <div class="bengali-meaning">ডিজিটাল নিরাপত্তা</div>
+                </div>
+                <div class="example">Cybersecurity threats required constant vigilance.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Encryption</div>
+                <div class="pronunciation">(এনক্রিপশন)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Code protection</div>
+                    <div class="bengali-meaning">গোপন সংকেত</div>
+                </div>
+                <div class="example">Encryption protected sensitive information.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Authentication</div>
+                <div class="pronunciation">(অথেনটিকেশন)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Identity verification</div>
+                    <div class="bengali-meaning">পরিচয় যাচাই</div>
+                </div>
+                <div class="example">Two-factor authentication enhanced security.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Artificial Intelligence</div>
+                <div class="pronunciation">(আর্টিফিশিয়াল ইন্টেলিজেন্স)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Machine intelligence</div>
+                    <div class="bengali-meaning">কৃত্রিম বুদ্ধিমত্তা</div>
+                </div>
+                <div class="example">Artificial intelligence transformed customer service.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Automation</div>
+                <div class="pronunciation">(অটোমেশন)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Self-operating</div>
+                    <div class="bengali-meaning">স্বয়ংক্রিয়করণ</div>
+                </div>
+                <div class="example">Factory automation increased production efficiency.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Digitization</div>
+                <div class="pronunciation">(ডিজিটাইজেশন)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Converting to digital</div>
+                    <div class="bengali-meaning">ডিজিটাল রূপান্তর</div>
+                </div>
+                <div class="example">Document digitization improved accessibility.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Streaming</div>
+                <div class="pronunciation">(স্ট্রিমিং)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Continuous data flow</div>
+                    <div class="bengali-meaning">ধারাবাহিক প্রবাহ</div>
+                </div>
+                <div class="example">Video streaming replaced traditional broadcasting.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Viral</div>
+                <div class="pronunciation">(ভাইরাল)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Spreading rapidly online</div>
+                    <div class="bengali-meaning">দ্রুত ছড়ানো</div>
+                </div>
+                <div class="example">The video content went viral overnight.</div>
+            </div>
+            <div class="term-card">
+                <div class="term-name">Platform</div>
+                <div class="pronunciation">(প্ল্যাটফর্ম)</div>
+                <div class="meaning">
+                    <div class="simple-meaning">Operating base</div>
+                    <div class="bengali-meaning">পরিচালনা ভিত্তি</div>
+                </div>
+                <div class="example">Social media platforms shaped public discourse.</div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function filterCategory(category){
+    let sections = document.querySelectorAll('.section');
+    sections.forEach(sec=>{
+        if(category === 'all'){
+            sec.style.display = '';
+        }else{
+            sec.style.display = sec.classList.contains(category) ? '' : 'none';
+        }
+    });
+}
+
+function searchTerms(){
+    let input = document.getElementById('searchInput').value.toLowerCase();
+    let termCards = document.getElementsByClassName('term-card');
+
+    for(let card of termCards){
+        let text = card.innerText.toLowerCase();
+        if(text.includes(input)){
+            card.style.display = '';
+            highlightText(card, input);
+        }else{
+            card.style.display = 'none';
+            removeHighlight(card);
+        }
+    }
+}
+
+// হাইলাইট ফাংশন
+function highlightText(element, query){
+    removeHighlight(element);
+    if(query.trim() === '') return;
+
+    let regex = new RegExp(`(${query})`,'gi');
+    element.querySelectorAll('*').forEach(node=>{
+        if(node.children.length===0 && node.textContent.trim()!==''){
+            node.innerHTML = node.textContent.replace(regex, `<span class="highlight">$1</span>`);
+        }
+    });
+}
+
+function removeHighlight(element){
+    element.querySelectorAll('.highlight').forEach(span=>{
+        span.outerHTML = span.innerText;
+    });
+}
+</script>
+
+</body>
+</html>
